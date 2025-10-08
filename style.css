@@ -1,0 +1,433 @@
+.carousel input[type="radio"] {
+    display: none;
+}
+
+.carousel {
+    position: relative; /* Essencial para posicionar os botões de navegação e setas */
+    width: 100%;
+    max-width: 800px; /* Largura máxima do carrossel */
+    margin: 50px auto; /* Centraliza o carrossel horizontalmente */
+    overflow: hidden; /* Esconde qualquer conteúdo que exceda a largura do carrossel */
+    border-radius: 10px; /* Bordas arredondadas */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Sombra para um efeito 3D */
+}
+
+.slides {
+    display: flex; /* Coloca os elementos '.slide' um ao lado do outro */
+    transition: transform 0.5s ease-in-out; /* Adiciona uma transição suave ao movimento do carrossel */
+}
+
+.slide {
+    min-width: 100%; /* Garante que cada slide ocupe 100% da largura do contêiner visível */
+    height: 500px; /* Altura fixa para todos os slides */
+}
+
+.slide img {
+    width: 100%; /* Faz a imagem preencher toda a largura do seu contêiner '.slide' */
+    height: 100%; /* Faz a imagem preencher toda a altura do seu contêiner '.slide' */
+    object-fit: cover; /* Garante que a imagem cubra toda a área, cortando se necessário, sem distorcer */
+}
+
+/* O seletor '~' (irmão geral) permite que um input radio marcado afete um elemento posterior no DOM.
+Quando '#slide1' está marcado, '.slides' não se move (mostra a primeira imagem). */
+#slide1:checked ~ .slides {
+    transform: translateX(0%);
+}
+
+/* Quando '#slide2' está marcado, '.slides' se move -100% para a esquerda (mostra a segunda imagem). */
+#slide2:checked ~ .slides {
+    transform: translateX(-100%);
+}
+
+/* Quando '#slide3' está marcado, '.slides' se move -200% para a esquerda (mostra a terceira imagem). */
+#slide3:checked ~ .slides {
+    transform: translateX(-200%);
+}
+
+.navigation {
+    position: absolute; /* Posiciona os botões de navegação relativamente ao '.carousel' */
+    bottom: 20px; /* 20px da parte inferior do '.carousel' */  
+    left: 50%; /* Alinha o centro do elemento com o centro do '.carousel' */
+    transform: translateX(-50%); /* Ajusta a posição para centralizar perfeitamente (move-o de volta pela metade de sua largura) */
+    display: flex; /* Coloca os botões um ao lado do outro */
+    gap: 10px; /* Espaço entre os botões */
+    z-index: 10; /* Garante que os botões fiquem acima das imagens */
+}
+
+.nav-btn {
+    width: 12px; /* Largura do botão */
+    height: 12px; /* Altura do botão */
+    background-color: rgba(255, 255, 255, 0.5); /* Cor de fundo branca com 50% de opacidade */
+    border-radius: 50%; /* Transforma o botão em um círculo */
+    cursor: pointer; /* Muda o cursor para indicar que é clicável */
+    transition: background-color 0.3s; /* Transição suave na mudança de cor de fundo */
+}
+
+.nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.8); /* Aumenta a opacidade ao passar o mouse */
+}
+
+/* Seletores combinados para mudar a cor do botão de navegação correspondente ao slide ativo.
+:nth-child(n) seleciona o n-ésimo filho do elemento pai. */
+#slide1:checked ~ .navigation label:nth-child(1), /* Quando slide1 está ativo, o primeiro nav-btn fica branco */
+#slide2:checked ~ .navigation label:nth-child(2), /* Quando slide2 está ativo, o segundo nav-btn fica branco */
+#slide3:checked ~ .navigation label:nth-child(3) { /* Quando slide3 está ativo, o terceiro nav-btn fica branco */
+    background-color: white; /* Cor de fundo branca para o botão ativo */
+}
+
+.arrows {
+    position: absolute; /* Posiciona as setas relativamente ao '.carousel' */
+    top: 50%; /* Alinha o meio verticalmente */
+    left: 0;
+    width: 100%; /* Ocupa toda a largura do '.carousel' */
+    transform: translateY(-50%); /* Ajusta para centralizar perfeitamente */
+    padding: 0 20px; /* Espaço nas laterais */
+    box-sizing: border-box; /* Garante que o padding não aumente a largura total */
+    pointer-events: none; /* Impede que os cliques se contentem em '.arrows'. Seja detectado,
+    permitindo que os cliques passem para os elementos subjacentes.
+    Será corrigido para os próprios botões/setas. */
+    z-index: 10; /* Garante que as setas fiquem acima das imagens */
+}
+
+.arrow {   
+    position: absolute; /* Posiciona cada seta individualmente */
+    font-size: 50px; /* Tamanho de ícone da seta */
+    color: white; /* Cor do ícone */
+    cursor: pointer; /* Indica que é clicável */
+    user-select: none; /* Impede a seleção de texto ao clicar */
+    background-color: rgba(0, 0, 0, 0.3); /* Fundo semi-transparente */ 
+    padding: 10px 20px; /* Levemente informe */
+    border-radius: 5px; /* Cantos arredondados */
+    transition: background-color 0.3s; /* Transição suave na cor de fundo */
+    opacity: 0; /* Por padrão, as setas são invisíveis */
+    visibility: hidden; /* Também esconde as setas para não interferir com outros elementos */
+    pointer-events: auto; /* Permite que o clique seja detectado pelas próprias setas (sobrescreve o pai) */
+}
+
+.arrow:hover {
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo mais escuro ao passar o mouse */
+}
+
+.arrow.prev {
+    left: 0; /* Posiciona a seta 'anterior' à esquerda */
+}
+
+.arrow.next {
+    right: 0; /* Posiciona a seta 'próxima' à direita */
+}
+
+/* Lógica para mostrar as setas corretas com base no slide ativo */
+/* Quando está no slide 1 - só mostra a seta 'próxima' para o slide 2 */
+#slide1:checked ~ .arrows .next-1 {
+    opacity: 1; /* Força a seta visível */
+    visibility: visible; /* Garante que a seta possa ser clicada */
+}
+
+/* Quando está no slide 2 - mostra ambas as setas (para slide 1 e slide 3) */
+#slide2:checked ~ .arrows .prev-2, /* Seta 'anterior' para voltar ao slide 1 */
+#slide2:checked ~ .arrows .next-2 { /* Seta 'próxima' para ir ao slide 3 */
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Quando está no slide 3 - só mostra a seta 'anterior' para o slide 2 */
+#slide3:checked ~ .arrows .prev-3 {
+    opacity: 1;
+    visibility: visible;
+}
+
+.arrows {
+    position: absolute; /* Posiciona as setas relativamente ao '.carousel' */
+    top: 50%; /* Alinha o meio verticalmente */
+    left: 0;
+    width: 100%; /* Ocupa toda a largura do '.carousel' */
+    transform: translateY(-50%); /* Ajusta para centralizar perfeitamente */
+    padding: 0 20px; /* Espaçamento interno nas laterais */
+    box-sizing: border-box; /* Garante que o padding não aumente a largura total */
+    pointer-events: none; /* Impede que o clique se contente em '.arrows'. Seja detectado,
+    permitindo que os cliques passem para os elementos subjacentes.
+    Será sobrescrito para os próprios botões 'arrow'. */
+    z-index: 10; /* Garante que as setas fiquem acima das imagens */
+}
+
+.arrow {
+    position: absolute; /* Posiciona cada seta individualmente */
+    font-size: 50px; /* Tamanho de ícone da seta */
+    color: white; /* Cor do ícone */
+    cursor: pointer; /* Indica que é clicável */
+    user-select: none; /* Impede a seleção de texto ao clicar */
+    background-color: rgba(0, 0, 0, 0.3); /* Fundo semi-transparente */
+    padding: 10px 20px; /* Espaçamento interno */
+    border-radius: 5px; /* Cantos arredondados */
+    transition: background-color 0.3s; /* Transição suave na cor de fundo */
+    opacity: 0; /* Por padrão, as setas são invisíveis */
+    visibility: hidden; /* Também esconde as setas para não interferir com outros elementos */
+    pointer-events: auto; /* Permite que o clique seja detectado nas próprias setas (sobrescreve o pai) */
+}
+
+.arrow:hover {
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo mais escuro ao passar o mouse */
+}
+
+.arrow.prev {
+    left: 0; /* Posiciona a seta 'anterior' à esquerda */
+}
+
+.arrow.next {
+    right: 0; /* Posiciona a seta 'próxima' à direita */
+}
+
+/* Lógica para mostrar as setas corretas com base no slide ativo */
+
+/* Quando está no slide 1 - só mostra a seta 'próxima' para o slide 2 */
+#slide1:checked ~ .arrows .next-1 {
+    opacity: 1; /* Força a seta visível */
+    visibility: visible; /* Garante que a seta possa ser clicada */
+}
+
+/* Quando está no slide 2 - mostra ambas as setas (para slide 1 e slide 3) */
+#slide2:checked ~ .arrows .prev-2, /* Seta 'anterior' para voltar ao slide 1 */
+#slide2:checked ~ .arrows .next-2 { /* Seta 'próxima' para ir ao slide 3 */
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Quando está no slide 3 - só mostra a seta 'anterior' para o slide 2 */
+#slide3:checked ~ .arrows .prev-3 {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Configurações Globais e de Fonte */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* Container Principal */
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+/* Cabeçalho */
+header {
+    padding: 2rem 0;
+    text-align: center;
+    border-bottom: 2px solid #eee;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #4a4a4a;
+}
+
+/* Layout Principal do Conteúdo */
+.post-content {
+    display: flex;
+    flex-wrap: wrap; /* Permite que os itens quebrem para a linha de baixo em telas pequenas */
+    gap: 2rem;
+    padding: 2rem 0;
+}
+
+/* Caixa de Informações "Sobre" */
+.info-box {
+    flex: 1; /* Ocupa 1 parte do espaço */
+    min-width: 250px;
+    background-color: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    align-self: flex-start; /* Alinha a caixa no topo */
+}
+
+.info-box h2 {
+    margin-bottom: 1rem;
+    color: #c4378d; /* Um tom de rosa/magenta */
+}
+
+.info-box ul {
+    list-style: none;
+}
+
+.info-box li {
+    margin-bottom: 0.8rem;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 0.8rem;
+}
+
+.info-box li:last-child {
+    border-bottom: none;
+}
+
+/* Área da Crítica e Comentários */
+.review-area {
+    flex: 3; /* Ocupa 3 partes do espaço */
+    min-width: 300px;
+}
+
+.review h2 {
+    margin-bottom: 1.5rem;
+}
+
+.review p {
+    margin-bottom: 1rem;
+}
+
+/* Sistema de Estrelas */
+.star-rating {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+}
+
+.star {
+    font-size: 2rem;
+    color: #ffc107; /* Cor de ouro/amarelo */
+}
+
+/* Seção de Comentários */
+.comments-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid #eee;
+}
+
+.comments-section h2 {
+    margin-bottom: 1.5rem;
+}
+
+/* Formulário de Comentários */
+form .form-group {
+    margin-bottom: 1rem;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+form button {
+    display: inline-block;
+    background-color: #c4378d;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #a02d73;
+}
+
+/* Lista de Comentários (Exemplo) */
+#comment-list {
+    margin-top: 2rem;
+}
+
+.comment {
+    background-color: #f9f9f9;
+    padding: 1rem;
+    border-left: 4px solid #c4378d;
+    margin-bottom: 1rem;
+    border-radius: 0 5px 5px 0;
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 2rem;
+    border-top: 2px solid #eee;
+    color: #777;
+}
+
+/* Responsividade para Telas Menores (Celulares) */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .post-content {
+        flex-direction: column; /* Coloca a caixa "Sobre" acima da crítica */
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.page-nav {
+    margin-top: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #eee;
+}
+
+.page-nav ul {
+    padding: 0;
+    list-style: none; /* Remove as bolinhas da lista */
+    text-align: center;
+}
+
+.page-nav li {
+    display: inline-block; /* Coloca os itens lado a lado */
+    margin: 0 20px;
+}
+
+.page-nav a {
+    text-decoration: none; /* Remove o sublinhado */
+    color: #c4378d; /* Cor principal, a mesma dos títulos */
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Efeito de hover (quando o mouse passa por cima) */
+.page-nav a:hover {
+    color: #333;
+}
+
+/* Linha animada que aparece sob o link no hover */
+.page-nav a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #333;
+    bottom: 0;
+    left: 0;
+    transform: scaleX(0); /* Começa invisível */
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+.page-nav a:hover::after {
+    transform: scaleX(1); /* Fica visível */
+    transform-origin: bottom left;
+}

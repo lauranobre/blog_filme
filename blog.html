@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crítica Cinéfila: "Mama Mia!"</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Crítica Cinéfila: "Mamma Mia! - Uma Celebração da Alegria e da Música"</h1>
+             <nav class="page-nav">
+                <ul>
+                    <li><a href="#Home">Sobre nós</a></li>
+                    <li><a href="#Sobre">Sobre o Filme</a></li>
+                    <li><a href="#Avaliacao">Avaliação</a></li>
+                    <li><a href="#Comentários">Comentários</a></li>
+                </ul>
+            </nav>
+        </header>
+
+
+    <div class="carousel">
+        <!-- Inputs radio para controlar as imagens.
+             Todos devem ter o mesmo 'name' para que apenas um possa ser selecionado por vez.
+             Cada input tem um 'id' único para ser referenciado pelos labels. -->
+        <input type="radio" name="slide" id="slide1" checked>
+        <input type="radio" name="slide" id="slide2">
+        <input type="radio" name="slide" id="slide3">
+
+        <!-- Container das imagens.
+             Este elemento conterá todos os slides e será movido horizontalmente. -->
+        <div class="slides">
+            <!-- Cada div.slide representa uma imagem individual no carrossel. -->
+            <div class="slide">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjaiDHj_tB-2eNiHkEPiGs9BLV9qZs94tUFWNvhqOeeiuuj5NBhR10osnDixwBu3vWu-GDP_RPorBzCSdx_eILyLAXSIzKl5xOD0zDSuCi0rjj6DyToxg21QtrJE5AiqiG2sj8xCO0qBu4/s1600/mamma+mia%2521.png" alt="Imagem mama mia 1">
+            </div>
+            <div class="slide">
+                <img src="https://rollingstone.com.br/wp-content/uploads/legacy/2018/img-1049386-mamma-mia.jpg" alt="Imagem mama mia 2">
+            </div>
+            <div class="slide">
+                <img src="https://uploads.maisgoias.com.br/2023/07/2b9c05d5-807311.jpg" alt="Imagem mama mia 3">
+            </div>
+        </div>
+<div class="arrows">
+    <label for="slide1" class="arrow prev prev-2"></label>
+    <label for="slide2" class="arrow prev prev-3"></label>
+
+    <label for="slide2" class="arrow next next-1"></label>
+    <label for="slide3" class="arrow next next-2"></label>
+</div>
+        <!-- Botões de navegação (indicadores/pontos) na parte inferior do carrossel.
+             Cada 'label' está conectado a um input radio através do atributo 'for'. -->
+        <div class="navigation">
+            <label for="slide1" class="nav-btn"></label>
+            <label for="slide2" class="nav-btn"></label>
+            <label for="slide3" class="nav-btn"></label>
+        </div>
+    </div>
+
+        <main>
+            <section class="about-us" id="Home">
+                    <h2>Sobre Nós</h2>
+                    <p>
+                        Bem-vindo ao nosso espaço, um lugar feito de cinéfilos para cinéfilos. A "Crítica Cinéfila" nasceu de uma paixão que não cabia mais nas conversas de café e nos debates após as sessões de cinema. Somos um coletivo de entusiastas que acredita que os filmes são muito mais do que apenas entretenimento; são janelas para novas culturas, espelhos de nossa sociedade e catalisadores de grandes conversas.
+                    </p>
+                    <p>
+                        <strong>Nossa Missão</strong> é simples: ir além da crítica superficial. Queremos explorar as camadas, os simbolismos e as emoções que cada obra nos proporciona, criando um diálogo aberto e inteligente com nossa comunidade de leitores.
+                    </p>
+                    <p>
+                        <strong>O Que Nos Move</strong> é a crença de que todo filme tem algo a dizer. Desde o blockbuster mais barulhento até o drama independente mais silencioso, estamos aqui para ouvir, analisar e, acima de tudo, compartilhar nosso amor pela sétima arte com você.
+                    </p>
+                    <p>Obrigado por fazer parte da nossa história. A pipoca é por nossa conta!</p>
+                </section>
+
+            <article class="post-content">
+                <aside class="info-box" id="Sobre">
+                    <h2>Sobre o Filme</h2>
+                    <ul>
+                        <li><strong>Nome do Filme:</strong> Mamma Mia!</li>
+                        <li><strong>Sinopse:</strong> Na paradisíaca ilha grega de Kalokairi, a jovem Sophie está prestes a se casar e tem um único sonho: ser conduzida ao altar por seu pai. O problema? Ela não sabe quem ele é. Ao encontrar o antigo diário de sua mãe, a vibrante Donna, Sophie descobre três possíveis candidatos e, em um ato de impulso e segredo, convida todos para a cerimônia. O que se segue é um caos delicioso e emocionante, onde antigos romances são reacendidos e o verdadeiro significado de família é celebrado, tudo ao som contagiante das músicas atemporais do ABBA.</li>
+                        <li><strong>Diretora:</strong> Phyllida Lloyd</li>
+                        <li><strong>Atores Principais:</strong> Meryl Streep, Amanda Seyfried, Pierce Brosnan, Colin Firth, Stellan Skarsgård.</li>
+                        <li><strong>Ano de Lançamento:</strong> 2008</li>
+                        <li><strong>Gênero:</strong> Musical, Comédia Romântica</li>
+                    </ul>
+                </aside>
+
+                <div class="review-area">
+                    <section class="review" id="Avaliacao">
+                        <h2>Minha Análise de Mamma Mia!</h2>
+                        <p>
+                            "Mamma Mia!" é um filme que não tem vergonha de ser exatamente o que é: leve, divertido, colorido e barulhento. Suas "falhas", como a cantoria imperfeita ou a história simples, acabam se tornando parte do seu charme.
+                        </p>
+                        <p>
+                            Ele não foi feito para ganhar um Oscar de Melhor Roteiro, mas sim para ganhar o sorriso do público. É um convite para deixar os problemas de lado por duas horas, cantar junto (mesmo que desafinado) e se sentir genuinamente feliz. E nisso, ele é uma obra-prima.
+                        </p>
+                        
+                        <div class="star-rating">
+                            <strong>Avaliação:</strong>
+                            <span class="star filled">&#9733;</span>
+                            <span class="star filled">&#9733;</span>
+                            <span class="star filled">&#9733;</span>
+                            <span class="star filled">&#9733;</span>
+                            <span class="star empty">&#9734;</span>
+                            <span>(4/5)</span>
+                        </div>
+                    </section>
+
+                    <section class="comments-section" id="Comentários">
+                        <h2>Deixe seu Comentário</h2>
+                        <form action="mailto:seu-email-aqui@example.com" method="post" enctype="text/plain">
+                            <div class="form-group">
+                                <label for="nome">Nome:</label>
+                                <input type="text" id="nome" name="Nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="comentario">Seu Comentário:</label>
+                                <textarea id="comentario" name="Comentario" rows="4" required></textarea>
+                            </div>
+                            <button type="submit">Enviar Comentário</button>
+                        </form>
+                        <div id="comment-list">
+                            <div class="comment">
+                                <p><strong>Elisa:</strong> Adoro esse filme! É a minha sessão da tarde favorita. A trilha sonora é incrível!</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </article>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Crítica Cinéfila | Autor do Site: Laura Nobre</p>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrossel de Imagens</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="carousel">
+        <!-- Inputs radio para controlar as imagens.
+             Todos devem ter o mesmo 'name' para que apenas um possa ser selecionado por vez.
+             Cada input tem um 'id' único para ser referenciado pelos labels. -->
+        <input type="radio" name="slide" id="slide1" checked>
+        <input type="radio" name="slide" id="slide2">
+        <input type="radio" name="slide" id="slide3">
+
+        <!-- Container das imagens.
+             Este elemento conterá todos os slides e será movido horizontalmente. -->
+        <div class="slides">
+            <!-- Cada div.slide representa uma imagem individual no carrossel. -->
+            <div class="slide">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjaiDHj_tB-2eNiHkEPiGs9BLV9qZs94tUFWNvhqOeeiuuj5NBhR10osnDixwBu3vWu-GDP_RPorBzCSdx_eILyLAXSIzKl5xOD0zDSuCi0rjj6DyToxg21QtrJE5AiqiG2sj8xCO0qBu4/s1600/mamma+mia%2521.png" alt="Imagem mama mia 1">
+            </div>
+            <div class="slide">
+                <img src="https://rollingstone.com.br/wp-content/uploads/legacy/2018/img-1049386-mamma-mia.jpg" alt="Imagem mama mia 2">
+            </div>
+            <div class="slide">
+                <img src="https://uploads.maisgoias.com.br/2023/07/2b9c05d5-807311.jpg" alt="Imagem mama mia 3">
+            </div>
+        </div>
+<div class="arrows">
+    <label for="slide1" class="arrow prev prev-2"></label>
+    <label for="slide2" class="arrow prev prev-3"></label>
+
+    <label for="slide2" class="arrow next next-1"></label>
+    <label for="slide3" class="arrow next next-2"></label>
+</div>
+        <!-- Botões de navegação (indicadores/pontos) na parte inferior do carrossel.
+             Cada 'label' está conectado a um input radio através do atributo 'for'. -->
+        <div class="navigation">
+            <label for="slide1" class="nav-btn"></label>
+            <label for="slide2" class="nav-btn"></label>
+            <label for="slide3" class="nav-btn"></label>
+        </div>
+    </div>
+</body>
+</html>
